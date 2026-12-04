@@ -78,7 +78,7 @@ html {
     --surface-deep: #050505;
     --fg: var(--neutral-50);
     --fg-muted: var(--neutral-400);
-    --fg-subtle: var(--neutral-500);
+    --fg-subtle: #808088;
     --border: var(--neutral-800);
     --border-strong: var(--neutral-700);
     --accent-tint: color-mix(in oklch, var(--accent) 12%, var(--surface-2));
