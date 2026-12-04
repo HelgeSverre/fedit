@@ -76,6 +76,7 @@ const ogImage = new URL(image, Astro.site).toString();
       src="https://analytics.ahrefs.com/analytics.js"
       data-key="LZBZ8vDXLImswAkkHX8+Bw"
       async></script>
+    <slot name="head" />
   </head>
   <body>
     <Header />

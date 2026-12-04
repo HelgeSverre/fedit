@@ -2,6 +2,7 @@
 import Site from "../layouts/Site.astro";
 import Symbol from "../components/Symbol.astro";
 import CaretRise from "../components/mascots/CaretRise.astro";
+import { loadChangelog } from "../data/changelog";
 
 const features = [
   {
@@ -66,14 +67,58 @@ const cards = [
     blurb: "Caret, Departure Mono, phosphor green. The voice rules and the do-not list.",
   },
 ];
+
+const description =
+  "A small NativeAOT terminal editor written in F#, with LSP navigation, tree-sitter highlighting, semantic macros, F# plugins, and byte-exact hex editing.";
+const home = new URL("/", Astro.site).toString();
+const latestRelease = loadChangelog().find((release) => release.date !== "");
+const organization = { "@id": `${home}#organization` };
+
+// schema.org data for search engines and AI crawlers: who publishes fedit,
+// the site itself, and the editor as a downloadable application.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...organization,
+      name: "fedit",
+      url: home,
+      logo: new URL("/symbol.svg", Astro.site).toString(),
+      sameAs: ["https://github.com/HelgeSverre/fedit"],
+      founder: { "@type": "Person", name: "Helge Sverre", url: "https://github.com/HelgeSverre" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${home}#website`,
+      name: "fedit",
+      url: home,
+      publisher: organization,
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "fedit",
+      description,
+      url: home,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux, Windows",
+      softwareVersion: latestRelease?.version.replace(/^v/, ""),
+      downloadUrl: "https://github.com/HelgeSverre/fedit/releases",
+      license: "https://opensource.org/licenses/MIT",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: organization,
+    },
+  ],
+};
 ---
 
 <Site
   title="fedit — edit files in the terminal"
-  description="A small NativeAOT terminal editor written in F#, with LSP navigation, tree-sitter highlighting, semantic macros, F# plugins, and byte-exact hex editing."
+  description={description}
   image="/og/index.png"
   titleOverride
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
   <!-- ============================================================ -->
   <!-- HERO                                                         -->
   <!-- ============================================================ -->
