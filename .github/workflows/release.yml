@@ -18,14 +18,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-26
             rid: osx-arm64
             triple: aarch64-apple-darwin
             ext: tar.xz
           # Build x64 on the arm64 runner — dotnet publish cross-targets
           # by RID, so we don't need an Intel Mac host. Avoids the macos-13
           # runner queue which is often saturated.
-          - os: macos-14
+          - os: macos-26
             rid: osx-x64
             triple: x86_64-apple-darwin
             ext: tar.xz
@@ -168,8 +168,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-14, rid: osx-arm64, triple: aarch64-apple-darwin, ext: tar.xz }
-          - { os: macos-14, rid: osx-x64, triple: x86_64-apple-darwin, ext: tar.xz }
+          - { os: macos-26, rid: osx-arm64, triple: aarch64-apple-darwin, ext: tar.xz }
+          - { os: macos-26, rid: osx-x64, triple: x86_64-apple-darwin, ext: tar.xz }
           - { os: ubuntu-22.04, rid: linux-x64, triple: x86_64-unknown-linux-gnu, ext: tar.xz }
           - { os: ubuntu-22.04-arm, rid: linux-arm64, triple: aarch64-unknown-linux-gnu, ext: tar.xz }
           - { os: windows-2022, rid: win-x64, triple: x86_64-pc-windows-msvc, ext: zip }

@@ -108,7 +108,7 @@ Local dry-run of the formula renderer: `just release-formula-preview`.
 - Adding files to `src/Fedit/`? Update `<Compile Include="…">` in the fsproj AND commit the file. CI build will fail with `FS0225: Source file could not be found` if either is missed (this has burned us before).
 - `prettier-plugin-astro` occasionally needs two passes to stabilize a file; if `just website::lint` flags a freshly-formatted file, run `just website::format` once more.
 - `git diff --quiet -- <path>` against an untracked file returns 0 (no diff). When checking for staged formula changes in CI, always `git add` first then check `--cached`.
-- macOS Intel runners (`macos-13`) in GitHub Actions can queue for 20+ minutes during peak. Cross-compile from `macos-14` instead — `.NET publish` cross-targets by RID without issue.
+- macOS Intel runners (`macos-13`) in GitHub Actions can queue for 20+ minutes during peak. Cross-compile from `macos-26` instead — `.NET publish` cross-targets by RID without issue. `release.yml` and `aot-build.yml` pin explicit images and only run on tags or by hand, so a retired image (`macos-14`, December 2026: "The configuration … is not supported") stays invisible while CI's `macos-latest` stays green; dispatch `aot-build.yml` before tagging after an image change.
 
 ## Plugin API
 
