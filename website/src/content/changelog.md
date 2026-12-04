@@ -1,3 +1,10 @@
+## v1.10.3 — 2026-12-04
+
+- Built on .NET 10.0.15, which includes the fix for CVE-2026-111497 in the runtime's Brotli decoder. Release binaries embed the runtime, so a new fedit release is how runtime fixes reach you.
+- Updated FSharp.Core to 11.0.101.
+- Updated the test stack (test SDK, xUnit runner, FsUnit, FsCheck, coverage collector) and moved the tests to xUnit v3 directly.
+- Updated Fantomas, ReportGenerator, and the website's dependencies.
+
 ## v1.10.2 — 2026-10-13
 
 - Fixed the scheduled shell-completion checks failing when Murex raised its Go requirement.
