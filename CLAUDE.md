@@ -104,7 +104,7 @@ Local dry-run of the formula renderer: `just release-formula-preview`.
 
 ## Common gotchas
 
-- `dotnet` outside `.dotnet/` may resolve a different system version and trip `global.json`'s pin to `10.0.100`. Use `just` or `./fedit`.
+- `dotnet` outside `.dotnet/` may resolve a different system version and trip `global.json`'s floor of `10.0.404`. Use `just` or `./fedit`.
 - Adding files to `src/Fedit/`? Update `<Compile Include="…">` in the fsproj AND commit the file. CI build will fail with `FS0225: Source file could not be found` if either is missed (this has burned us before).
 - `prettier-plugin-astro` occasionally needs two passes to stabilize a file; if `just website::lint` flags a freshly-formatted file, run `just website::format` once more.
 - `git diff --quiet -- <path>` against an untracked file returns 0 (no diff). When checking for staged formula changes in CI, always `git add` first then check `--cached`.

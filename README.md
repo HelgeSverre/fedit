@@ -52,7 +52,7 @@ The default downloads — Homebrew, the install scripts, and the `fedit-<triple>
 
 ### From source
 
-Requires .NET SDK 10 (pinned via `global.json` to `10.0.100` with `rollForward: latestFeature`, so any `10.0.x` patch ≥ 100 works) and [`just`](https://github.com/casey/just). The repo includes a local `.dotnet` SDK directory — the `fedit` wrapper script and `justfile` recipes prepend it to `PATH`, so a fresh clone has everything it needs.
+Requires .NET SDK 10 (`global.json` sets a floor of `10.0.404` with `rollForward: latestFeature`, so 10.0.404 or any later 10.0 SDK works) and [`just`](https://github.com/casey/just). The repo includes a local `.dotnet` SDK directory — the `fedit` wrapper script and `justfile` recipes prepend it to `PATH`, so a fresh clone has everything it needs.
 
 ```shell
 git clone https://github.com/HelgeSverre/fedit
