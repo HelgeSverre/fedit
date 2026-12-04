@@ -64,22 +64,22 @@ const filters = ["all", ...contexts, "unbound"];
     <table class="kb__table">
       <thead>
         <tr>
-          <th>
-            <button type="button" @click="setSort('stroke')" :aria-sort="sortAria('stroke')">
+          <th scope="col" :aria-sort="sortAria('stroke')">
+            <button type="button" @click="setSort('stroke')">
               key <span class="kb__caret" x-text="sortKey === 'stroke' ? '·' : ''"></span>
             </button>
           </th>
-          <th>
-            <button type="button" @click="setSort('action')" :aria-sort="sortAria('action')">
+          <th scope="col" :aria-sort="sortAria('action')">
+            <button type="button" @click="setSort('action')">
               action <span class="kb__caret" x-text="sortKey === 'action' ? '·' : ''"></span>
             </button>
           </th>
-          <th>
-            <button type="button" @click="setSort('context')" :aria-sort="sortAria('context')">
+          <th scope="col" :aria-sort="sortAria('context')">
+            <button type="button" @click="setSort('context')">
               context <span class="kb__caret" x-text="sortKey === 'context' ? '·' : ''"></span>
             </button>
           </th>
-          <th>description</th>
+          <th scope="col">description</th>
         </tr>
       </thead>
       <tbody>
