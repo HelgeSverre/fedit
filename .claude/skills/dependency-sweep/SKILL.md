@@ -36,7 +36,7 @@ Done when: every open PR has a row: bump, class, files, CI, planned action.
 | Red                                                            | Read the failing job: `gh run view --job <id> --log \| grep -E 'error\|FS[0-9]{4}\|Failed!\|Passed!'`. Same failure on main: pre-existing, merge. Caused by the bump: fix it on the PR branch (below). |
 | Major on a shipped dependency (FSharp.Core, TreeSitter.DotNet) | CI builds JIT only, so run the AOT check from step 6 on the bump first. A major tied to a .NET SDK band (FSharp.Core 11 = .NET 11) is Helge's call: ask.                                               |
 
-Squash merge is the repo convention. Merge one PR at a time and re-read state in between: PRs that edit adjacent lines of `Directory.Packages.props` or `.config/dotnet-tools.json` conflict once the first lands.
+Squash merge is the repo convention. Merge one PR at a time and re-read state in between: PRs that edit adjacent lines of `Directory.Packages.props` or `.config/dotnet-tools.json` conflict once the first lands. Within minutes of each merge, Dependabot rebases its remaining PRs onto the new main and CI reruns, so for an untouched PR, wait for that fresh green run (`gh pr checks N --watch`) and skip the manual rebase.
 
 **Fixing a red PR** (precedents: Fantomas 8 in 1.10.1, the FsUnit 8 test-deps group in the trial):
 
@@ -97,6 +97,12 @@ Done when: `just check` passes or fails only on baseline tests, and where requir
 ## 7. Commit and push
 
 Commit straight to `main`, one commit per concern (SDK, tools, formatter, website…). Messages follow `brand/voice.md`: lead with the verb, and give the reason in the body when the subject can't carry it. Push, then `gh run watch <id> --exit-status` on the `ci` run for the pushed HEAD.
+
+**Shared working tree.** Another Claude session may be editing this checkout at the same time: uncommitted changes you didn't make appear mid-run. Run `ListAgents` to find it. Treat its files as its own:
+
+- Commit by explicit path (`git commit -m … -- <paths>`).
+- Move `main` with `git reset --keep origin/main`, then cherry-pick your unpushed commits. Both touch only files that differ between commits, and abort rather than overwrite local edits.
+- Message the session with what you are pushing, so it rebases before it commits.
 
 Done when: that `ci` run is green on all three OSes.
 

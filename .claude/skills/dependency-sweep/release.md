@@ -8,7 +8,7 @@ The next version is the latest tag (`git describe --tags --abbrev=0`) plus one p
     - `website/src/content/changelog.md`: a new top section `## vX.Y.Z — YYYY-MM-DD` with user-facing bullets.
 3. `just check` (baseline rules from SKILL.md), commit `Release X.Y.Z: <summary>`, push to `main`.
 4. Wait for the `ci` run on that commit to pass on all three OSes.
-5. `just release X.Y.Z`. It refuses a dirty tree or a branch other than `main`, then tags and pushes `vX.Y.Z`, which starts `release.yml`.
+5. `just release X.Y.Z`. It refuses a dirty tree or a branch other than `main`, then tags and pushes `vX.Y.Z`, which starts `release.yml`. When the tree is dirty only with another session's uncommitted work (SKILL.md step 7), check that `HEAD` equals `origin/main` and run the recipe's two commands yourself: `git tag -a vX.Y.Z -m "fedit vX.Y.Z" && git push origin vX.Y.Z`.
 6. `gh run watch <release run id> --exit-status` (~25 min; Windows finishes last).
 7. Verify:
     - `gh release view vX.Y.Z --json assets` lists 10 archives (`fedit-<triple>` NativeAOT and `fedit-r2r-<triple>`, `.tar.xz` or `.zip`), each with a `.sha256`.
