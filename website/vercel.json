@@ -1,6 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/how",
+      "destination": "/docs/architecture",
+      "permanent": true
+    },
+    {
+      "source": "/extend",
+      "destination": "/docs/plugins",
+      "permanent": true
+    },
     {
       "source": "/install.sh",
       "destination": "https://raw.githubusercontent.com/HelgeSverre/fedit/main/scripts/install.sh",

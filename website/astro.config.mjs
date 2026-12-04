@@ -6,10 +6,9 @@ import inspectClip from "astro-inspect-clip";
 // https://astro.build/config
 export default defineConfig({
   site: "https://fedit.dev",
-  redirects: {
-    "/how": "/docs/architecture",
-    "/extend": "/docs/plugins",
-  },
+  // One URL per page: no trailing slash in canonicals, the sitemap, or
+  // links. vercel.json's trailingSlash: false 308s the slashed form.
+  trailingSlash: "never",
   markdown: {
     shikiConfig: {
       themes: {

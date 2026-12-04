@@ -100,7 +100,7 @@ they never prevent opening, editing, or saving a file. Protocol headers retain
 non-configurable framing limits because legitimate LSP headers are tiny.
 
 Plugins can offer servers too, through `IPluginHost.RegisterLanguageServer`
-(see [`plugins.md`](plugins.md)). They merge after your own entries, so a
+(see [`plugins.md`](/docs/plugins)). They merge after your own entries, so a
 `languageServers` entry with the same name wins, and `:lsp disable` works
 on them like any other server.
 

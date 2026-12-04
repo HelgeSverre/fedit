@@ -40,7 +40,10 @@ for (const reference of references) {
 }
 
 for (const document of canonicalDocuments) {
-  const source = toCanonical(readFileSync(resolve(repoRoot, document.source), "utf8"));
+  const source = toCanonical(
+    readFileSync(resolve(repoRoot, document.source), "utf8"),
+    document.source,
+  );
   const mirror = readFileSync(resolve(websiteRoot, document.mirror), "utf8");
 
   if (source !== mirror) {

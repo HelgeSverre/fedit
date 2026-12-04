@@ -20,7 +20,7 @@ are reachable two ways:
   replays the selection, `r` records into it, `m` marks it as the last
   macro, `c` clears it (press twice), `e` opens the macros file;
 - keybindings: `record-macro:<r>`, `replay-macro:<r>[:count]`, and
-  `repeat-last-macro` in the [keybinds file](../README.md#keybindings),
+  `repeat-last-macro` in the [keybinds file](/docs/keybindings),
   e.g. `editor ctrl+shift+b = replay-macro:b:10`.
 
 The status bar shows `REC @a` while recording. Stopping with at least one
