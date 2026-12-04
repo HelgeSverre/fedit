@@ -12,22 +12,22 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@alpinejs/focus": "^3.17.4",
+    "@alpinejs/focus": "^3.17.6",
     "@astrojs/compiler-rs": "^0.2.3",
-    "alpinejs": "^3.17.4",
+    "alpinejs": "^3.17.6",
     "astro": "^6.4.8",
     "astro-inspect-clip": "^1.0.5",
     "vercel": "^54.21.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@proj-airi/font-departure-mono": "^0.10.2",
     "@resvg/resvg-js": "^2.6.2",
     "oxfmt": "^0.72.0",
-    "oxlint": "^1.87.0",
-    "prettier": "^3.9.9",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^0.14.1",
     "satori": "^0.26.0",
     "typescript": "^6.0.3"
