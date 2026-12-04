@@ -180,7 +180,7 @@ resemble.
 ### Palette + roles + `inherits`
 
 ```toml
-inherits = "boo_berry"          # single parent, override-by-key
+inherits = "boo_berry" # single parent, override-by-key
 "ui.background" = "white"
 "ui.linenr.selected" = { fg = "gold", modifiers = ["bold"] }
 keyword = { fg = "berry" }

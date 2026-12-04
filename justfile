@@ -116,19 +116,23 @@ verify-dist dir="bin/dist" rid="":
     fi
     echo "verify-dist: all $total grammars present in $native"
 
+# Markdown formatter, pinned so `just lint` gives the same answer on every
+# machine; an unpinned `bunx oxfmt` picks up each new release's style changes.
+oxfmt := "oxfmt@0.81.0"
+
 # Format sources (F# via fantomas, markdown via oxfmt).
 [group('format')]
 format:
     {{dotnet}} tool restore
     {{dotnet}} fantomas .
-    bunx --bun oxfmt "**/*.md"
+    bunx --bun {{oxfmt}} "**/*.md"
 
 # Check formatting.
 [group('format')]
 lint:
     {{dotnet}} tool restore
     {{dotnet}} fantomas --check .
-    bunx --bun oxfmt --check "**/*.md"
+    bunx --bun {{oxfmt}} --check "**/*.md"
 
 # Run tests.
 [group('test')]
