@@ -5,9 +5,9 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="FSharp.Core"                 Version="11.0.101" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk"      Version="18.12.0" />
-    <PackageVersion Include="xunit.v3.mtp-off"            Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio"   Version="4.0.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk"      Version="18.13.0" />
+    <PackageVersion Include="xunit.v3.mtp-off"            Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio"   Version="4.0.2" />
     <PackageVersion Include="FsUnit.xUnit"                Version="8.0.0" />
     <!-- FsCheck core only: properties run via Check.QuickThrowOnFailure
          inside plain facts. (The FsCheck.Xunit adapter's [<Property>]
